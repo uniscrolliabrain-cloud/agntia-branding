@@ -16,3 +16,20 @@ Verificar SDK empaquetado, contratos de marca y tenancy, preparar conectores Pen
 
 ## Prompt Codex
 Trabaja SOLO en agntia-branding. Antes de programar audita ramas y código real, evita duplicaciones y enumera hunks/patchsets con rutas. Ejecuta únicamente cambios locales seguros, sin desplegar ni habilitar efectos reales. El kernel, identidad, runtime, autorizaciones y auditoría siguen siendo autoridad de agente; nunca lo edites. Si hace falta cambiar agente, documenta contrato mínimo y bloqueo. Entrega instrucciones exactas para instalar, verificar y revertir.
+
+## Macroturno de código · 2026-12-03
+
+- Base inspeccionada: `7373dda2331a68d71d4f69617dcfa76c5a8b981e`.
+- Paquete declarativo: `@agntia-install/agntia-branding`, en `integration/agente-module`. Expone el manifiesto y calcula huellas de artefactos previamente construidos. El host conserva registro, identidad, permisos, auditoría y ejecución.
+- Fuentes reutilizadas: `packages/sdk/src/index.ts`, `docs/integration/PARENT-REPO-INSTALL.md`.
+- Estado: DECLARED. Pendientes las pruebas en consumidor aislado, la certificación y la decisión GO/NO_GO.
+- Pendiente de integración: Consumir el conjunto completo de pack:parent según PARENT-REPO-INSTALL.md. Resolver los nombres de paquetes compartidos con Marketing y Seguros al integrar.
+
+### Conectores y acciones manuales
+
+- **Penpot**. Proveedor, cuenta, scopes, permisos, secretos y prueba controlada se deben fijar con el operador tras elegir el adaptador. Estado DECLARED. Sin credenciales configuradas.
+- **Anam**. Proveedor, cuenta, scopes, permisos, secretos y prueba controlada se deben fijar con el operador tras elegir el adaptador. Estado DECLARED. Sin credenciales configuradas.
+
+### Empaquetado y rollback
+
+Construir el paquete declarativo con `npm pack ./integration/agente-module --ignore-scripts`. En el macroturno de verificación, instalar el tarball en un consumidor temporal e importar `@agntia-install/agntia-branding`. Para revertir el ensayo, quitar la dependencia y restaurar el lockfile desde el punto de partida del consumidor. Los artefactos de servicio usan sus mecanismos nativos. La huella SHA-256 identifica bytes y requiere cotejo con procedencia fiable antes de instalar.

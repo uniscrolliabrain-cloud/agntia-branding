@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "agntia-branding",
+  "domain": "branding",
+  "version": "0.1.0",
+  "kind": "service",
+  "state": "DECLARED",
+  "enabled": false,
+  "artifacts": [
+    {
+      "ecosystem": "npm",
+      "package": "@agntia/contracts",
+      "sourceDirectory": "packages/contracts"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@agntia/domain",
+      "sourceDirectory": "packages/domain"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@agntia/identity",
+      "sourceDirectory": "packages/identity"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@agntia/persistence",
+      "sourceDirectory": "packages/persistence"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@agntia/adapters",
+      "sourceDirectory": "packages/adapters"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@agntia/sdk",
+      "sourceDirectory": "packages/sdk"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@agntia/api",
+      "sourceDirectory": "apps/api"
+    }
+  ],
+  "sopReferences": [
+    "docs/README.md",
+    "docs/campaigns/35-sdk-typescript-hono-y-tools.md",
+    "docs/campaigns/36-bridge-de-agente-y-eventos.md"
+  ],
+  "capabilitySources": [
+    "packages/sdk/src/index.ts",
+    "docs/integration/PARENT-REPO-INSTALL.md"
+  ],
+  "capabilities": [
+    {
+      "id": "brand.brief.propose",
+      "state": "DECLARED",
+      "enabled": false
+    },
+    {
+      "id": "brand.research.preview",
+      "state": "DECLARED",
+      "enabled": false
+    },
+    {
+      "id": "brand.export.preview",
+      "state": "DECLARED",
+      "enabled": false
+    }
+  ],
+  "connectors": [
+    {
+      "category": "Penpot",
+      "state": "DECLARED",
+      "enabled": false
+    },
+    {
+      "category": "Anam",
+      "state": "DECLARED",
+      "enabled": false
+    }
+  ]
+}
