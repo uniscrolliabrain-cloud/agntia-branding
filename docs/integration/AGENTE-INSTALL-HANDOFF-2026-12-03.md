@@ -33,3 +33,11 @@ Trabaja SOLO en agntia-branding. Antes de programar audita ramas y código real,
 ### Empaquetado y rollback
 
 Construir el paquete declarativo con `npm pack ./integration/agente-module --ignore-scripts`. En el macroturno de verificación, instalar el tarball en un consumidor temporal e importar `@agntia-install/agntia-branding`. Para revertir el ensayo, quitar la dependencia y restaurar el lockfile desde el punto de partida del consumidor. Los artefactos de servicio usan sus mecanismos nativos. La huella SHA-256 identifica bytes y requiere cotejo con procedencia fiable antes de instalar.
+
+## Macroturno de verificación · 2026-12-03
+
+- **GO condicionado.** Typecheck, 131 tests y verify:parent pasaron. Siete tarballs instalados, importados y comprobados con un consumidor TypeScript.
+- Base de campaña en GitHub: `346c5db784a3975fda035bae93315847bb11ce72`.
+- Evidencia común: Empaquetado npm del módulo declarativo, instalación offline en un consumidor temporal, importación ESM, estados deshabilitados, huellas reproducibles con ficheros sintéticos, rechazo de entradas inválidas y retirada del paquete comprobados.
+- Pendiente: Resolver coexistencia de artefactos homónimos. Verificar RLS, permisos y proveedores antes del piloto.
+- La calificación corresponde al alcance indicado. La integración con el registro y las autorizaciones de agente queda pendiente. Sin cambios de estado en el host, conectores reales ni despliegue.
