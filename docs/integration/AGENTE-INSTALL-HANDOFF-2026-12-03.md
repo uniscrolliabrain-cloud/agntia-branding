@@ -1,11 +1,18 @@
-# Handoff de instalación autónoma en agente — agntia-branding
-Fecha: 2026-12-03. README main: SDK/API Hono, 131 tests. Brecha: Proveedores y verificación RLS.
+# Mini auditoría y campaña de instalación — agntia-branding
+Fecha 2026-12-03. Auditoría documental inicial; sin tests ni despliegues ejecutados.
 
-## Prompt Codex de este repositorio
-Audita main y ramas con código exclusivo, árbol real, SHA, dependencias, SDK, API, pruebas, despliegues y conectores. Lee interfaces del repositorio padre agente SOLO EN LECTURA. NO modifiques agente ni hagas despliegues.
+## Evidencia preliminar
+Monorepo TS Hono SDK, 131 tests declarados; proveedores y RLS sin certificar. Contrastar con código real y SHA antes de afirmar certificación.
 
-Prepara una matriz por capacidad/SOP/dominio/actor, código, tests, API, proveedor y estados DECLARED, INSTALLED, CONNECTED, VERIFIED, ENABLED. Para cada proveedor Composio/MCP/API directa, identifica herramientas, scopes, cuenta manual imprescindible, secreto y prueba; no escribas secretos. No confundas mock o documentación con ejecución real.
+## Brecha específica
+Verificar SDK empaquetado, contratos de marca y tenancy, preparar conectores Penpot/Anam opt-in.
 
-Propón y documenta patchsets con archivos/hunks: P0 auditoría de compatibilidad; P1 manifest y exports versionados; P2 adaptador host y paquete instalable idempotente; P3 conectores opt-in; P4 healthcheck, contract tests, instalación limpia, fail-closed, multitenancy y rollback. Implementa en este repo lo que pueda probarse con seguridad, sin efectos externos. Mantén identidad, autorizaciones, auditoría, kernel y runtime como autoridad del padre. Si la instalación requiere un cambio en agente, registra bloqueo y especificación de interfaz mínima, sin tocarlo. Entrega comandos exactos, matriz de riesgos y GO/NO_GO.
+## Patchsets de la campaña en ESTE repositorio
+- P0 AUDIT: inventariar árbol, ramas exclusivas, package manifests, SDK, API, tests, CI, dependencias, contratos, secretos y proveedores. Leer agente SOLO en modo lectura. Registrar SHAs, archivos y hunks concretos.
+- P1 MANIFEST: declarar dominios, ontología, capacidades, SOPs y estados DECLARED/INSTALLED/CONNECTED/VERIFIED/ENABLED; lo no probado permanece deshabilitado.
+- P2 INSTALL: reparar o crear paquete/SDK/adaptador consumible e instalador idempotente con dry-run, healthcheck y rollback, sin modificar el padre.
+- P3 CONNECT: matriz por capacidad Composio/MCP/API directa, scopes, cuentas manuales, secretos y pruebas; integraciones opt-in sin credenciales en git.
+- P4 CERT: build/typecheck/tests, instalación en consumidor temporal, aislamiento multitenant, autorización fail-closed, simulación separada de efectos reales, GO/NO_GO y evidencia.
 
-
+## Prompt Codex
+Trabaja SOLO en agntia-branding. Antes de programar audita ramas y código real, evita duplicaciones y enumera hunks/patchsets con rutas. Ejecuta únicamente cambios locales seguros, sin desplegar ni habilitar efectos reales. El kernel, identidad, runtime, autorizaciones y auditoría siguen siendo autoridad de agente; nunca lo edites. Si hace falta cambiar agente, documenta contrato mínimo y bloqueo. Entrega instrucciones exactas para instalar, verificar y revertir.
