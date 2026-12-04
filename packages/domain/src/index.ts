@@ -11,3 +11,4 @@ export * from "./qa.ts";
 export * from "./delivery.ts";
 export * from "./service.ts";
 export * from "./governance.ts";
+export * from "./procedural.ts";
