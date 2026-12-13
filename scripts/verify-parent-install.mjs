@@ -8,6 +8,8 @@
  * This is evidence of installability, not of a real parent-repo integration:
  * /agente is never modified.
  */
+import { createHash } from "node:crypto";
+import { verifyBrandingArtifacts } from "./verify-parent-artifacts.mjs";
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -20,7 +22,8 @@ const consumerDir = join(root, "artifacts", "parent-verify");
 console.log("[verify:parent] packing");
 execFileSync(process.execPath, [join(root, "scripts", "pack-parent.mjs")], { cwd: root, stdio: "inherit" });
 
-const snapshot = JSON.parse(readFileSync(join(outDir, "parent-install.json"), "utf8"));
+const manifestDigest = createHash("sha256").update(readFileSync(join(outDir, "parent-install.json"))).digest("hex");
+const snapshot = verifyBrandingArtifacts(outDir, manifestDigest);
 rmSync(consumerDir, { recursive: true, force: true });
 mkdirSync(consumerDir, { recursive: true });
 
