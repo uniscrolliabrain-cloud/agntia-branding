@@ -56,6 +56,13 @@ jobs:
       - name: Build, pack and install in a clean consumer
         run: npm run verify:parent
 
+      - name: Export verified installation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: branding-parent-install-${{ github.sha }}
+          path: artifacts/parent-install/
+          if-no-files-found: error
+
   secrets-hygiene:
     runs-on: ubuntu-latest
     steps:
