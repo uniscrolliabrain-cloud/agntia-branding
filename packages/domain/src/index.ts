@@ -12,3 +12,5 @@ export * from "./delivery.ts";
 export * from "./service.ts";
 export * from "./governance.ts";
 export * from "./brand-token-compiler.ts";
+
+export * from "./branding-capability-package.ts";
