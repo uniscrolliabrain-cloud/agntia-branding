@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "capabilities": [
+    {
+      "id": "branding.compile-design-tokens",
+      "semantic": {
+        "family": "capability",
+        "key": "branding-compile-design-tokens"
+      },
+      "source": "agntia-branding",
+      "originCommit": "e48dacb4a50605769e8d62fdaede18750ad6f072",
+      "symbol": "compileBrandTokens",
+      "path": "packages/domain/src/brand-token-compiler.ts",
+      "executor": "createBrandingCapabilityPackage",
+      "executorPath": "packages/domain/src/branding-capability-package.ts",
+      "packageName": "@agntia/domain",
+      "version": "0.1.0",
+      "state": {
+        "developed": true,
+        "exported": true,
+        "installed": false,
+        "publishedInBundle": false,
+        "authorized": false,
+        "ready": false,
+        "tested": false
+      },
+      "roleSuggested": "branding",
+      "contractDigest": null,
+      "artifactDigest": null,
+      "dependencies": [
+        "@agntia/contracts",
+        "zod",
+        "host approved snapshot reader"
+      ],
+      "inputs": [
+        "sourceRef",
+        "revision",
+        "sourceDigest",
+        "tokenSet",
+        "contrastPairs",
+        "formats"
+      ],
+      "outputs": [
+        "status",
+        "artifacts",
+        "report",
+        "manifest",
+        "manifestDigest"
+      ],
+      "effects": [],
+      "evidence": [
+        "tests/brand-token-compiler.test.ts"
+      ],
+      "blockers": [
+        "host trusted snapshot reader composition",
+        "npm scope collisions",
+        "build and consumer not run",
+        "contract and artifact digest pending build"
+      ],
+      "example": {
+        "sourceRef": "company:brand",
+        "revision": 1,
+        "formats": [
+          "css",
+          "json"
+        ],
+        "expected": "compiled or needs_review"
+      }
+    }
+  ],
+  "internal": [
+    "validateTokenSet",
+    "resolveTokenValue",
+    "contrastRatio",
+    "buildTokens",
+    "sha256Hex",
+    "verifyBrandingArtifacts"
+  ]
+}
