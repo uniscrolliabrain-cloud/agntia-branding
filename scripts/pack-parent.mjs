@@ -37,7 +37,7 @@ mkdirSync(outDir, { recursive: true });
 const staging = join(root, "artifacts", "parent-pack-staging");
 rmSync(staging, { recursive: true, force: true });
 mkdirSync(staging, { recursive: true });
-const rename = value => value.replace(/@agntia\//g, "@agntia-branding/");
+const rename = value => value.replace(/@agntia\/(contracts|domain|identity|persistence|adapters|sdk|api)(?=[\/"\'])/g, "@agntia-branding/$1");
 const rewriteDist = dir => {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
@@ -92,7 +92,7 @@ for (const dir of PACKAGES) {
 }
 
 const snapshot = {
-  generatedAt: new Date().toISOString(),
+  schemaVersion: 1,
   node: process.version,
   note: "Tarballs install with npm file: specs. They are build artifacts, not releases: no registry publication.",
   packages: entries,
