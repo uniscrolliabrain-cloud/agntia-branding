@@ -3,7 +3,7 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, campaign/dogfooding-02/ag05]
 
 permissions:
   contents: read
@@ -27,6 +27,9 @@ jobs:
 
       - name: Tests
         run: npm test
+
+      - name: Pinned release verifier regressions
+        run: node --test scripts/verify-c8-release.test.mjs
 
   rls:
     runs-on: ubuntu-latest
