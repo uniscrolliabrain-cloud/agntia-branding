@@ -13,7 +13,7 @@
       "path": "packages/domain/src/brand-token-compiler.ts",
       "executor": "createBrandingCapabilityPackage",
       "executorPath": "packages/domain/src/branding-capability-package.ts",
-      "packageName": "@agntia/domain",
+      "packageName": "@agntia-branding/domain",
       "version": "0.1.0",
       "state": {
         "developed": true,
@@ -28,17 +28,14 @@
       "contractDigest": null,
       "artifactDigest": null,
       "dependencies": [
-        "@agntia/contracts",
+        "@agntia-branding/contracts",
         "zod",
         "host approved snapshot reader"
       ],
       "inputs": [
         "sourceRef",
         "revision",
-        "sourceDigest",
-        "tokenSet",
-        "contrastPairs",
-        "formats"
+        "sourceDigest"
       ],
       "outputs": [
         "status",
@@ -49,12 +46,12 @@
       ],
       "effects": [],
       "evidence": [
-        "tests/brand-token-compiler.test.ts"
+        "tests/brand-token-compiler.test.ts",
+        "tests/branding-capability-package.test.ts"
       ],
       "blockers": [
         "host trusted snapshot reader composition",
-        "npm scope collisions",
-        "build and consumer not run",
+        "namespaced distribution build and consumer NOT_RUN",
         "contract and artifact digest pending build"
       ],
       "example": {
