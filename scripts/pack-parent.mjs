@@ -55,6 +55,16 @@ for (const dir of PACKAGES) {
   writeFileSync(join(abs, "package.json"), rename(readFileSync(join(source, "package.json"), "utf8")));
   rewriteDist(join(abs, "dist"));
   const manifest = JSON.parse(readFileSync(join(abs, "package.json"), "utf8"));
+  if (manifest.name !== "@agntia-branding/" + dir.split("/").at(-1)) throw Error("BRANDING_NAMESPACE_MISMATCH");
+  const lock = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
+  for (const [name, range] of Object.entries(manifest.dependencies ?? {})) {
+    if (name.startsWith("@agntia-branding/")) continue;
+    if (name.startsWith("@agntia/")) throw Error("BRANDING_LEGACY_DEPENDENCY");
+    const locked = lock.packages?.["node_modules/" + name];
+    if (!locked?.version || !locked.integrity) throw Error("BRANDING_DEPENDENCY_NOT_PINNED: " + name);
+    manifest.dependencies[name] = locked.version;
+  }
+  writeFileSync(join(abs, "package.json"), JSON.stringify(manifest,null,2)+"\n");
   if (manifest.private !== true) {
     console.error(`[pack] ${manifest.name} must stay private: this repo does not publish to a registry`);
     process.exit(1);
