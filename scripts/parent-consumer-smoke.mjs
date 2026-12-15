@@ -145,6 +145,22 @@ assert.equal(result.output.artifacts.length,2);
 assert.deepEqual(await run(reference,context),result);
 await assert.rejects(run(reference,{...context,tenantId:"tenant_other"}));
 await assert.rejects(run(snapshot,context));
+await assert.rejects(run(reference,{...context,actorId:"user_other"}));
+await assert.rejects(run({...reference,revision:2},context));
+const controller = new AbortController();
+controller.abort();
+await assert.rejects(run(reference,{...context,signal:controller.signal}));
+const revoked = createBrandingCapabilityPackage(async()=>{throw Error("approval revoked");});
+await assert.rejects(revoked.executors[BRANDING_COMPILE_ID](reference,context),/approval revoked/);
+const lowContrast = structuredClone(snapshot);
+lowContrast.tokenSet.tokens[0].value="#eeeeee";
+const review = await createBrandingCapabilityPackage(async()=>lowContrast).executors[BRANDING_COMPILE_ID](reference,context);
+assert.equal(review.output.status,"needs_review");
+assert.deepEqual(review.output.artifacts,[]);
+for(const artifact of result.output.artifacts) {
+  assert.equal(sha256Hex(artifact.content),artifact.sha256);
+}
+assert.equal(sha256Hex(result.output.manifest),result.output.manifestDigest);
 assert.match(brandingContractDigest(),/^[a-f0-9]{64}$/);
 console.log("BRANDING_C8_CONSUMER", JSON.stringify({id:BRANDING_COMPILE_ID,contractDigest:brandingContractDigest(),manifestDigest:result.output.manifestDigest,artifacts:result.output.manifest.artifacts}));
 console.log("PARENT_INSTALL_SMOKE PASS");
