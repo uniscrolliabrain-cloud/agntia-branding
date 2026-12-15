@@ -47,21 +47,28 @@
       "effects": [],
       "evidence": [
         "tests/brand-token-compiler.test.ts",
-        "tests/branding-capability-package.test.ts"
+        "tests/branding-capability-package.test.ts",
+        "scripts/parent-consumer-smoke.mjs",
+        "scripts/parent-consumer-typecheck.ts"
       ],
       "blockers": [
-        "host trusted snapshot reader composition",
+        "host trusted snapshot reader composition and resource PDP",
         "namespaced distribution build and consumer NOT_RUN",
-        "contract and artifact digest pending build"
+        "actual pins and digests not generated"
       ],
       "example": {
-        "sourceRef": "company:brand",
-        "revision": 1,
-        "formats": [
-          "css",
-          "json"
-        ],
-        "expected": "compiled or needs_review"
+        "input": {
+          "sourceRef": "company:brand",
+          "revision": 1,
+          "sourceDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "expected": "compiled with two artifacts for approved accessible fixture; needs_review with none if contrast fails"
+      },
+      "digestEvidence": {
+        "path": "artifacts/parent-install/c8-evidence.json",
+        "status": "NOT_RUN",
+        "contractField": "fixture.contractDigest",
+        "artifactField": "packages[].sha256"
       }
     }
   ],
