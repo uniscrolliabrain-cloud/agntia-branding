@@ -54,7 +54,12 @@ execFileSync("npm", ["install", "--no-audit", "--no-fund", "--ignore-scripts", "
 
 copyFileSync(join(root, "scripts", "parent-consumer-smoke.mjs"), join(consumerDir, "smoke.mjs"));
 console.log("[verify:parent] running consumer smoke");
-execFileSync(process.execPath, [join(consumerDir, "smoke.mjs")], { cwd: consumerDir, stdio: "inherit" });
+const smoke = execFileSync(process.execPath, [join(consumerDir, "smoke.mjs")], { cwd: consumerDir, encoding:"utf8", stdio:["ignore","pipe","inherit"] });
+console.log(smoke);
+const evidenceLine = smoke.split("\n").find(line=>line.startsWith("BRANDING_C8_CONSUMER "));
+if (!evidenceLine) throw Error("BRANDING_C8_EVIDENCE_MISSING");
+const evidence = JSON.parse(evidenceLine.slice("BRANDING_C8_CONSUMER ".length));
+if(evidence.id!=="branding.compile-design-tokens" || !/^[a-f0-9]{64}$/.test(evidence.contractDigest) || !/^[a-f0-9]{64}$/.test(evidence.manifestDigest)) throw Error("BRANDING_C8_EVIDENCE_INVALID");
 
 copyFileSync(join(root, "scripts", "parent-consumer-typecheck.ts"), join(consumerDir, "typecheck.ts"));
 writeFileSync(
@@ -84,4 +89,6 @@ execFileSync(
   { cwd: consumerDir, stdio: "inherit" },
 );
 
+const sourceCommit = execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim();
+writeFileSync(join(outDir,"c8-evidence.json"), JSON.stringify({schemaVersion:1,sourceCommit,packageManifestDigest:manifestDigest,packages:snapshot.packages.map(({name,version,tarball,sha256,bytes})=>({name,version,tarball,sha256,bytes})),fixture:evidence,consumer:"PASS",typecheck:"PASS",scope:"synthetic clean consumer; not production authorization"},null,2)+"\n");
 console.log(`[verify:parent] PASS · ${snapshot.packages.length} packages installed, imported and typechecked`);
