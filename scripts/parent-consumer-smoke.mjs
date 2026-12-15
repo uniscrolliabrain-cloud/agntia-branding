@@ -128,6 +128,14 @@ const pkg = createBrandingCapabilityPackage(async (ref,ctx)=>{
   if(ctx.tenantId!==context.tenantId || ctx.actorId!==context.actorId) throw Error("fixture denied");
   return structuredClone(snapshot);
 });
+// Resolve the installed package's actual metadata, not a second hardcoded manifest.
+const { readFileSync } = await import("node:fs");
+const { fileURLToPath } = await import("node:url");
+const { dirname, join } = await import("node:path");
+const installed = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.resolve("@agntia-branding/domain"))),"..","package.json"),"utf8"));
+assert.equal(pkg.manifest.packageName,installed.name);
+assert.equal(pkg.manifest.version,installed.version);
+assert.equal(installed.private,true);
 assert.equal(pkg.manifest.packageName,"@agntia-branding/domain");
 assert.deepEqual(Object.keys(pkg.executors),pkg.manifest.capabilities.map(c=>c.id));
 const run = pkg.executors[BRANDING_COMPILE_ID];
