@@ -5,21 +5,21 @@
  * packages load and compose outside this monorepo.
  */
 import assert from "node:assert/strict";
-import { ApiError, money, sha256Hex } from "@agntia/contracts";
+import { ApiError, money, sha256Hex } from "@agntia-branding/contracts";
 import {
   buildTokens,
   documentHash,
   evaluatePalette,
   isBriefReady,
   proposeBrief,
-} from "@agntia/domain";
-import { resolvePrincipal } from "@agntia/identity";
-import { ResourceStore } from "@agntia/persistence";
-import * as adapters from "@agntia/adapters";
-import { BrandingClient } from "@agntia/sdk";
-import { createApp } from "@agntia/api";
-import { BrandingService } from "@agntia/api/service";
-import { VERTICAL_STAGES, VerticalService } from "@agntia/api/verticals";
+} from "@agntia-branding/domain";
+import { resolvePrincipal } from "@agntia-branding/identity";
+import { ResourceStore } from "@agntia-branding/persistence";
+import * as adapters from "@agntia-branding/adapters";
+import { BrandingClient } from "@agntia-branding/sdk";
+import { createApp } from "@agntia-branding/api";
+import { BrandingService } from "@agntia-branding/api/service";
+import { VERTICAL_STAGES, VerticalService } from "@agntia-branding/api/verticals";
 
 assert.equal(money("1.00").amount, "1.00", "money parses outside the monorepo");
 assert.equal(sha256Hex({ b: 2, a: 1 }), sha256Hex({ a: 1, b: 2 }), "canonical hashing is stable");
