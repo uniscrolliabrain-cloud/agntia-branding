@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, lstatSync } from "node:fs";
 import { join } from "node:path";
-export const BRANDING_PACKAGES = Object.freeze(["contracts","domain","identity","persistence","adapters","sdk","api"].map(n => "@agntia/"+n));
+export const BRANDING_PACKAGES = Object.freeze(["contracts","domain","identity","persistence","adapters","sdk","api"].map(n => "@agntia-branding/"+n));
 export function verifyBrandingArtifacts(directory, expectedDigest) {
   if (!/^[a-f0-9]{64}$/.test(expectedDigest ?? "")) throw Error("BRANDING_MANIFEST_PIN_REQUIRED");
   const hash = data => createHash("sha256").update(data).digest("hex");
