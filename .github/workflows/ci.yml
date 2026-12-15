@@ -28,6 +28,9 @@ jobs:
       - name: Tests
         run: npm test
 
+      - name: Pinned release verifier regressions
+        run: node --test scripts/verify-c8-release.test.mjs
+
   rls:
     runs-on: ubuntu-latest
     steps:
