@@ -3,7 +3,7 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, campaign/dogfooding-02/ag05]
 
 permissions:
   contents: read
