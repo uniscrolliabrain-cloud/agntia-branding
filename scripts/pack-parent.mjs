@@ -8,7 +8,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -34,9 +34,26 @@ execFileSync(process.execPath, [join(root, "scripts", "build-packages.mjs")], {
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 
+const staging = join(root, "artifacts", "parent-pack-staging");
+rmSync(staging, { recursive: true, force: true });
+mkdirSync(staging, { recursive: true });
+const rename = value => value.replace(/@agntia\//g, "@agntia-branding/");
+const rewriteDist = dir => {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) rewriteDist(path);
+    else if (/\.(js|d\.ts)$/.test(name)) writeFileSync(path, rename(readFileSync(path, "utf8")));
+  }
+};
 const entries = [];
 for (const dir of PACKAGES) {
-  const abs = join(root, dir);
+  const source = join(root, dir);
+  const abs = join(staging, dir);
+  mkdirSync(abs, { recursive: true });
+  cpSync(join(source, "dist"), join(abs, "dist"), { recursive: true });
+  if (dir === "packages/persistence") cpSync(join(source, "migrations"), join(abs, "migrations"), { recursive: true });
+  writeFileSync(join(abs, "package.json"), rename(readFileSync(join(source, "package.json"), "utf8")));
+  rewriteDist(join(abs, "dist"));
   const manifest = JSON.parse(readFileSync(join(abs, "package.json"), "utf8"));
   if (manifest.private !== true) {
     console.error(`[pack] ${manifest.name} must stay private: this repo does not publish to a registry`);
@@ -87,4 +104,5 @@ if (listed.length !== entries.length) {
   console.error(`[pack] expected ${entries.length} tarballs, found ${listed.length}`);
   process.exit(1);
 }
+rmSync(staging, { recursive: true, force: true });
 console.log(`[pack] ${entries.length} tarballs + parent-install.json in artifacts/parent-install`);
