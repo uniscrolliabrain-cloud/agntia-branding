@@ -1,0 +1,12 @@
+# AG05 — Entrega final DOGFOODING-01
+Repo uniscrolliabrain-cloud/agntia-branding; rama campaign/dogfooding-01/ag05. Base 55eb5b0305d24d311c21fb0d4f2523875c8dc291. SHA de código final 633d6319cf3acd0008055e8cf5b370dd1ec3b007; inventario eee8aac7af82469db20332af94ca963cffdf6360.
+## Capacidad y origen
+Una capacidad nativa branding.compile-design-tokens; compileBrandTokens (e48dacb4a50605769e8d62fdaede18750ad6f072), export 64093c9c, tests 3e40a820, CI artifact 55eb5b03. Contraste, validación, aliases, CSS/JSON y hashes son etapas internas. C8 factory packages/domain/src/branding-capability-package.ts; export domain/index. Alias propuesto capability:branding-compile-design-tokens, source agntia-branding. Inventario AG05-inventory.json.
+## Consumo
+Checkout exacto y limpio; npm ci --no-audit --no-fund; npm test -- --run tests/brand-token-compiler.test.ts tests/branding-capability-package.test.ts; npm run verify:parent. Artefactos privados en artifacts/parent-install: siete tarballs @agntia-branding/* 0.1.0, parent-install.json y c8-evidence.json. MT04 exige árbol limpio y SHA estable durante build, y fija versiones de dependencias externas del lock en staging; no cambia lock fuente. No publicar. AG11 debe fijar hashes de tarballs y manifiesto por canal confiable, consumir el conjunto verificado y componer createBrandingCapabilityPackage(trustedReader). AG12 conserva ID nativo. Reader valida aprobación vigente y PDP para tenant/actor/recurso y revisión/digest; nunca callback de usuario. No grants por inventario.
+## Resultado
+Entrada estricta {sourceRef,revision,sourceDigest}; salida compiled con CSS/JSON, contraste y evidencia, o needs_review sin artefactos; error/cancelación no son éxito. No efectos externos. Ejemplo sintético en tests y consumidor. Evidencia por SHA solo tras gates.
+## Estado
+NOT_RUN: sin ejecución local autenticada de tests, build, typecheck, consumo ni CI. Pins y digests reales pendientes, no inventados. Host reader y autorización, instalación efectiva, bundle y prueba LAIA pendientes de convergencia. No PR a main antes de gates y revisión del orquestador. No merge ni deploy.
+## Historial
+MT01–MT03 en informes AG05-MT01.md, AG05-MT02.md, AG05-MT03.md. MT04: 406ce787f95c5a2be725f5da8500718b6ea0904b evidencia limpia; 633d6319cf3acd0008055e8cf5b370dd1ec3b007 pin dependencias; eee8aac7af82469db20332af94ca963cffdf6360 inventario. Entrega por referencia, no copia de software al padre.

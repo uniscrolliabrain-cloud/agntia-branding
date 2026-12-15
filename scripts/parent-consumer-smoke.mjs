@@ -5,21 +5,24 @@
  * packages load and compose outside this monorepo.
  */
 import assert from "node:assert/strict";
-import { ApiError, money, sha256Hex } from "@agntia/contracts";
+import { ApiError, money, sha256Hex } from "@agntia-branding/contracts";
 import {
   buildTokens,
+  BRANDING_COMPILE_ID,
+  createBrandingCapabilityPackage,
+  brandingContractDigest,
   documentHash,
   evaluatePalette,
   isBriefReady,
   proposeBrief,
-} from "@agntia/domain";
-import { resolvePrincipal } from "@agntia/identity";
-import { ResourceStore } from "@agntia/persistence";
-import * as adapters from "@agntia/adapters";
-import { BrandingClient } from "@agntia/sdk";
-import { createApp } from "@agntia/api";
-import { BrandingService } from "@agntia/api/service";
-import { VERTICAL_STAGES, VerticalService } from "@agntia/api/verticals";
+} from "@agntia-branding/domain";
+import { resolvePrincipal } from "@agntia-branding/identity";
+import { ResourceStore } from "@agntia-branding/persistence";
+import * as adapters from "@agntia-branding/adapters";
+import { BrandingClient } from "@agntia-branding/sdk";
+import { createApp } from "@agntia-branding/api";
+import { BrandingService } from "@agntia-branding/api/service";
+import { VERTICAL_STAGES, VerticalService } from "@agntia-branding/api/verticals";
 
 assert.equal(money("1.00").amount, "1.00", "money parses outside the monorepo");
 assert.equal(sha256Hex({ b: 2, a: 1 }), sha256Hex({ a: 1, b: 2 }), "canonical hashing is stable");
@@ -113,4 +116,27 @@ assert.equal((await app.request("/v1/branding/verticals/vertical_smoke_1")).stat
 
 new VerticalService(service);
 new BrandingClient({ baseUrl: "http://127.0.0.1:1", accessToken: "unused" });
+// C8 consumer: synthetic authorized snapshot, never a production grant.
+const reference = {sourceRef:"company:brand", revision:1, sourceDigest:"a".repeat(64)};
+const snapshot = {...reference, tokenSet:{tokenSetId:"tokens_consumer",tenantId:"tenant_consumer",theme:"light",version:1,tokens:[
+  {path:"color.text",type:"color",value:"#111111",aliasOf:null},
+  {path:"color.background",type:"color",value:"#ffffff",aliasOf:null},
+]},contrastPairs:[{pairId:"body",foreground:"color.text",background:"color.background",usage:"body_text"}],formats:["css","json"]};
+const context = {tenantId:"tenant_consumer",actorId:"user_consumer",idempotencyKey:"consumer_claim",signal:new AbortController().signal};
+const pkg = createBrandingCapabilityPackage(async (ref,ctx)=>{
+  assert.deepEqual(ref,reference);
+  if(ctx.tenantId!==context.tenantId || ctx.actorId!==context.actorId) throw Error("fixture denied");
+  return structuredClone(snapshot);
+});
+assert.equal(pkg.manifest.packageName,"@agntia-branding/domain");
+assert.deepEqual(Object.keys(pkg.executors),pkg.manifest.capabilities.map(c=>c.id));
+const run = pkg.executors[BRANDING_COMPILE_ID];
+const result = await run(reference,context);
+assert.equal(result.output.status,"compiled");
+assert.equal(result.output.artifacts.length,2);
+assert.deepEqual(await run(reference,context),result);
+await assert.rejects(run(reference,{...context,tenantId:"tenant_other"}));
+await assert.rejects(run(snapshot,context));
+assert.match(brandingContractDigest(),/^[a-f0-9]{64}$/);
+console.log("BRANDING_C8_CONSUMER", JSON.stringify({id:BRANDING_COMPILE_ID,contractDigest:brandingContractDigest(),manifestDigest:result.output.manifestDigest,artifacts:result.output.manifest.artifacts}));
 console.log("PARENT_INSTALL_SMOKE PASS");

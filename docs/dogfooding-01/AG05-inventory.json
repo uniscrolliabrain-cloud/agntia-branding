@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "capabilities": [
+    {
+      "id": "branding.compile-design-tokens",
+      "semantic": {
+        "family": "capability",
+        "key": "branding-compile-design-tokens"
+      },
+      "source": "agntia-branding",
+      "originCommit": "e48dacb4a50605769e8d62fdaede18750ad6f072",
+      "symbol": "compileBrandTokens",
+      "path": "packages/domain/src/brand-token-compiler.ts",
+      "executor": "createBrandingCapabilityPackage",
+      "executorPath": "packages/domain/src/branding-capability-package.ts",
+      "packageName": "@agntia-branding/domain",
+      "version": "0.1.0",
+      "state": {
+        "developed": true,
+        "exported": true,
+        "installed": false,
+        "publishedInBundle": false,
+        "authorized": false,
+        "ready": false,
+        "tested": false
+      },
+      "roleSuggested": "branding",
+      "contractDigest": null,
+      "artifactDigest": null,
+      "dependencies": [
+        "@agntia-branding/contracts",
+        "zod",
+        "host approved snapshot reader"
+      ],
+      "inputs": [
+        "sourceRef",
+        "revision",
+        "sourceDigest"
+      ],
+      "outputs": [
+        "status",
+        "artifacts",
+        "report",
+        "manifest",
+        "manifestDigest"
+      ],
+      "effects": [],
+      "evidence": [
+        "tests/brand-token-compiler.test.ts",
+        "tests/branding-capability-package.test.ts",
+        "scripts/parent-consumer-smoke.mjs",
+        "scripts/parent-consumer-typecheck.ts"
+      ],
+      "blockers": [
+        "host trusted snapshot reader composition and resource PDP",
+        "namespaced distribution build and consumer NOT_RUN",
+        "actual pins and digests not generated"
+      ],
+      "example": {
+        "input": {
+          "sourceRef": "company:brand",
+          "revision": 1,
+          "sourceDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "expected": "compiled with two artifacts for approved accessible fixture; needs_review with none if contrast fails"
+      },
+      "digestEvidence": {
+        "path": "artifacts/parent-install/c8-evidence.json",
+        "status": "NOT_RUN",
+        "contractField": "fixture.contractDigest",
+        "artifactField": "packages[].sha256"
+      }
+    }
+  ],
+  "internal": [
+    "validateTokenSet",
+    "resolveTokenValue",
+    "contrastRatio",
+    "buildTokens",
+    "sha256Hex",
+    "verifyBrandingArtifacts"
+  ]
+}
