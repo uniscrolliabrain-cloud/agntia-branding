@@ -19,6 +19,9 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const outDir = join(root, "artifacts", "parent-install");
 const consumerDir = join(root, "artifacts", "parent-verify");
 
+const git = args => execFileSync("git",args,{cwd:root,encoding:"utf8"}).trim();
+const sourceCommit = git(["rev-parse","HEAD"]);
+if (git(["status","--porcelain","--untracked-files=normal"])) throw Error("BRANDING_SOURCE_NOT_CLEAN");
 console.log("[verify:parent] packing");
 execFileSync(process.execPath, [join(root, "scripts", "pack-parent.mjs")], { cwd: root, stdio: "inherit" });
 
@@ -89,6 +92,6 @@ execFileSync(
   { cwd: consumerDir, stdio: "inherit" },
 );
 
-const sourceCommit = execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim();
+if (git(["rev-parse","HEAD"]) !== sourceCommit || git(["status","--porcelain","--untracked-files=normal"])) throw Error("BRANDING_SOURCE_CHANGED_DURING_BUILD");
 writeFileSync(join(outDir,"c8-evidence.json"), JSON.stringify({schemaVersion:1,sourceCommit,packageManifestDigest:manifestDigest,packages:snapshot.packages.map(({name,version,tarball,sha256,bytes})=>({name,version,tarball,sha256,bytes})),fixture:evidence,consumer:"PASS",typecheck:"PASS",scope:"synthetic clean consumer; not production authorization"},null,2)+"\n");
 console.log(`[verify:parent] PASS · ${snapshot.packages.length} packages installed, imported and typechecked`);
