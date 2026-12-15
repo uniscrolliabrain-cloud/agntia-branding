@@ -4,14 +4,14 @@
  * A parent repo must be able to typecheck against these packages, not only
  * import them from JavaScript.
  */
-import { money, type Money } from "@agntia/contracts";
-import { proposeBrief, type BrandBrief, type DesignDocument } from "@agntia/domain";
-import { resolvePrincipal, type Principal } from "@agntia/identity";
-import { ResourceStore } from "@agntia/persistence";
-import { BrandingClient } from "@agntia/sdk";
-import { createApp } from "@agntia/api";
-import { BrandingService } from "@agntia/api/service";
-import { VerticalService, type VerticalRecord, type VerticalStage } from "@agntia/api/verticals";
+import { money, type Money } from "@agntia-branding/contracts";
+import { proposeBrief, type BrandBrief, type DesignDocument } from "@agntia-branding/domain";
+import { resolvePrincipal, type Principal } from "@agntia-branding/identity";
+import { ResourceStore } from "@agntia-branding/persistence";
+import { BrandingClient } from "@agntia-branding/sdk";
+import { createApp } from "@agntia-branding/api";
+import { BrandingService } from "@agntia-branding/api/service";
+import { VerticalService, type VerticalRecord, type VerticalStage } from "@agntia-branding/api/verticals";
 
 const budget: Money = money("10.00");
 const stage: VerticalStage = "brief";
