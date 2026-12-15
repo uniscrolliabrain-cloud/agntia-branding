@@ -5,7 +5,7 @@
  * import them from JavaScript.
  */
 import { money, type Money } from "@agntia-branding/contracts";
-import { proposeBrief, type BrandBrief, type DesignDocument } from "@agntia-branding/domain";
+import { createBrandingCapabilityPackage, BRANDING_COMPILE_ID, type ApprovedBrandSnapshotReader, proposeBrief, type BrandBrief, type DesignDocument } from "@agntia-branding/domain";
 import { resolvePrincipal, type Principal } from "@agntia-branding/identity";
 import { ResourceStore } from "@agntia-branding/persistence";
 import { BrandingClient } from "@agntia-branding/sdk";
@@ -81,3 +81,8 @@ void stage;
 void record;
 void client;
 void documents;
+
+const reader: ApprovedBrandSnapshotReader = async () => { throw new Error("typecheck only"); };
+const c8 = createBrandingCapabilityPackage(reader);
+const execute: (input: unknown, ctx: {tenantId:string;actorId:string;idempotencyKey:string;signal:AbortSignal}) => Promise<{output:unknown}> = c8.executors[BRANDING_COMPILE_ID];
+void execute;
