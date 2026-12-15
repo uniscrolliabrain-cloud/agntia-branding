@@ -9,6 +9,7 @@ export function verifyC8Release(directory, pins) {
   const hex = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
   if (!/^[a-f0-9]{40}$/.test(pins?.sourceCommit ?? "") ||
       !hex(pins.packageManifestDigest) || !hex(pins.fixture?.contractDigest) ||
+      !hex(pins.fixture?.manifestDigest) || pins.fixture?.id !== "branding.compile-design-tokens" ||
       !Array.isArray(pins.packages)) throw Error("BRANDING_C8_TRUSTED_PINS_REQUIRED");
   const release = verifyBrandingArtifacts(directory, pins.packageManifestDigest);
   const fields = p => [p.name,p.version,p.tarball,p.sha256,p.bytes];
