@@ -94,4 +94,6 @@ execFileSync(
 
 if (git(["rev-parse","HEAD"]) !== sourceCommit || git(["status","--porcelain","--untracked-files=normal"])) throw Error("BRANDING_SOURCE_CHANGED_DURING_BUILD");
 writeFileSync(join(outDir,"c8-evidence.json"), JSON.stringify({schemaVersion:1,sourceCommit,packageManifestDigest:manifestDigest,packages:snapshot.packages.map(({name,version,tarball,sha256,bytes})=>({name,version,tarball,sha256,bytes})),fixture:evidence,consumer:"PASS",typecheck:"PASS",scope:"synthetic clean consumer; not production authorization"},null,2)+"\n");
+// Emit measured per-tarball pins in CI logs as well as the private evidence file.
+console.log("BRANDING_C8_PINS", JSON.stringify({sourceCommit,packageManifestDigest:manifestDigest,packages:snapshot.packages.map(({name,version,tarball,sha256,bytes})=>({name,version,tarball,sha256,bytes}))}));
 console.log(`[verify:parent] PASS · ${snapshot.packages.length} packages installed, imported and typechecked`);
